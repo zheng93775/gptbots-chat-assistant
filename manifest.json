@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "GPTBots Chat Assistant",
+  "version": "1.0.0",
+  "description": "自动回复多会话聊天页面消息，基于GPTBots.AI平台。",
+  "permissions": ["tabs", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "16": "assets/logo-green.png",
+    "32": "assets/logo-green.png",
+    "48": "assets/logo-green.png",
+    "128": "assets/logo-green.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/logo-green.png",
+      "32": "assets/logo-green.png",
+      "48": "assets/logo-green.png",
+      "128": "assets/logo-green.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["FW_scripts/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

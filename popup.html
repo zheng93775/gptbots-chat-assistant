@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>GPTBots Chat Assistant 设置</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 300px;
+      padding: 16px;
+      margin: 0;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      margin-right: 12px;
+      border-radius: 6px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 18px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #status {
+      margin-top: 8px;
+      color: #888;
+      font-size: 13px;
+    }
+
+    /* 深色主题样式 */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #2d2d2d;
+        color: #ffffff;
+      }
+
+      .header {
+        border-bottom-color: #444;
+      }
+
+      .title {
+        color: #ffffff;
+      }
+
+      label {
+        color: #cccccc;
+      }
+
+      input[type="text"] {
+        background-color: #3d3d3d;
+        border-color: #555;
+        color: #ffffff;
+      }
+
+      #status {
+        color: #aaa;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <img id="logo" class="logo" src="assets/logo-green.png" alt="GPTBots Logo">
+    <h1 class="title">GPTBots 设置</h1>
+  </div>
+
+  <label for="apikey">Agent ApiKey</label>
+  <input type="text" id="apikey" placeholder="输入你的ApiKey">
+  <button id="save">保存 ApiKey</button>
+  <div id="status"></div>
+  <button id="parser">解析页面结构</button>
+  <button id="toggle">启用自动回复</button>
+
+  <script>
+    // 根据系统主题自动选择logo
+    function updateLogo() {
+      const logo = document.getElementById('logo');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      if (prefersDark) {
+        logo.src = 'assets/logo-dark.png';
+      } else {
+        logo.src = 'assets/logo-light.png';
+      }
+    }
+
+    // 初始化logo
+    updateLogo();
+
+    // 监听主题变化
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateLogo);
+  </script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
